@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Description for SEO and accessibility -->
+    <meta
+      name="description"
+      content="A simple, accessible, and responsive To-do list app built with HTML, CSS, and JavaScript. Easily add, edit, delete, and filter tasks to stay organized."
+    />
+    <title>My To-do App</title>
+
+    <!-- Favicon icon -->
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon" />
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Fonts for nicer typography -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Roboto:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Header section with app title -->
+    <header>
+      <h1>My To-do App</h1>
+    </header>
+
+    <!-- Main container for input form and task list -->
+    <main class="container">
+      <!-- Section for task input -->
+      <section id="input">
+        <form id="taskForm">
+          <!-- Label hidden visually but accessible to screen readers -->
+          <label for="tasks" class="visually-hidden">Enter your task</label>
+          <!-- Input field for entering new tasks -->
+          <input
+            type="text"
+            name="tasks"
+            id="tasks"
+            placeholder="Enter your tasks"
+          />
+          <!-- Button to add new task -->
+          <button type="submit" id="addBtn">Add</button>
+        </form>
+      </section>
+
+      <!-- Section to display task results and filtering -->
+      <section id="results">
+        <div class="filter">
+          <!-- Label for the filter dropdown -->
+          <label for="filter">Filter tasks:</label>
+          <!-- Dropdown to filter tasks by status -->
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="completed">Completed</option>
+            <option value="pending">Pending</option>
+          </select>
+        </div>
+        <!-- Unordered list where tasks will be added -->
+        <ul id="addTask" role="list"></ul>
+      </section>
+    </main>
+
+    <!-- Link to external JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>

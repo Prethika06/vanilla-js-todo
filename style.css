@@ -1,0 +1,248 @@
+/* Reset default margins and paddings for all elements */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Define color variables for consistent styling */
+:root {
+  --primary-color: #6a0dad; /* Deep Purple */
+  --secondary-color: #a066c9; /* Medium Purple */
+  --accent-color: #d3bdf0; /* Light Lavender */
+  --background-color: #f4f0fa; /* Very Light Purple background */
+  --card-bg: #ffffff; /* White task background */
+  --text-color: #2e2e2e; /* Dark gray for readability */
+  --input-bg: #f0e6fa; /* Soft input field background */
+  --border-color: #e0d3f5; /* Light border */
+  --hover-color: #8b4fc9; /* Slightly brighter purple for hover */
+  --completed-color: #c9a3e5; /* Muted purple for completed tasks */
+}
+
+/* Base font and background for the whole page */
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: var(--background-color);
+}
+
+/* Main heading styles */
+h1 {
+  font-family: "Poppins", sans-serif;
+  color: var(--primary-color);
+  text-align: center;
+  padding: 2rem;
+  font-size: 2.5rem;
+}
+
+/* Styling for input fields */
+input {
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+  font-size: 1rem;
+  margin: 10px;
+}
+
+/* Input hover effect */
+input:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Common button styles for all buttons with buttonGroup class */
+.buttonGroup {
+  background-color: var(--primary-color);
+  color: white;
+  border: 1px solid var(--border-color);
+  margin: 5px;
+  padding: 10px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Button hover effect */
+.buttonGroup:hover {
+  background-color: var(--hover-color);
+}
+
+/* Smooth transition for inputs and buttons */
+input,
+.buttonGroup {
+  transition: all 0.3s ease;
+}
+
+/* Input focus style with purple glow */
+input:focus {
+  box-shadow: 0 0 8px var(--primary-color);
+  outline: none;
+}
+
+/* Button active press effect */
+.buttonGroup:active {
+  transform: scale(0.95);
+}
+
+/* Layout for the input section */
+#input {
+  display: flex;
+  justify-content: center;
+}
+
+/* Layout for results section: vertical stack and center align */
+#results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Styling for each task item in the list */
+ul li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  margin: 15px;
+  padding: 10px 15px;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(106, 13, 173, 0.1);
+  color: var(--text-color);
+}
+
+/* Task text inside each list item */
+ul li span {
+  flex-grow: 1;
+  margin-right: 20px;
+}
+
+/* Completed task styles: lighter text with strikethrough */
+.completed {
+  color: var(--completed-color); /* lighter text color */
+  text-decoration: line-through;
+  background-color: var(--input-bg); /* solid background */
+  border-left: 5px solid var(--primary-color);
+  padding-left: 15px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Slightly faded text for completed tasks */
+.completed span {
+  opacity: 0.8;
+}
+
+/* Utility class to hide elements visually but keep them accessible for screen readers */
+.visually-hidden {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Styling for filter dropdown */
+#filter {
+  background-color: var(--accent-color);
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  margin: 10px;
+}
+
+/* Hover effect for filter dropdown */
+#filter:hover {
+  border: 1px solid var(--border-color);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Label next to filter dropdown */
+.filter label {
+  font-size: 1rem;
+}
+
+/* Responsive styles for small screens (phones) */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.8rem;
+    padding: 1.5rem 1rem;
+  }
+
+  /* Stack input form vertically and stretch inputs */
+  #input {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 1rem;
+  }
+
+  /* Input width 100% on small screens */
+  input {
+    width: 100%;
+    font-size: 0.95rem;
+    margin: 8px 0;
+    padding: 10px;
+  }
+
+  /* Full width buttons on small screens */
+  .buttonGroup {
+    width: 100%;
+    font-size: 0.85rem;
+    padding: 10px;
+  }
+
+  /* Results section takes full width */
+  #results {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  /* Stack task items vertically */
+  ul li {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  /* Task text spans take full width */
+  ul li span {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+/* Responsive styles for medium screens (tablets) */
+@media (min-width: 481px) and (max-width: 768px) {
+  /* Allow wrapping and spacing in input section */
+  #input {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Input grows to fill space */
+  input {
+    flex: 1 1 300px;
+  }
+
+  /* Minimum button width and font size adjustments */
+  .buttonGroup {
+    min-width: 100px;
+    font-size: 0.85rem;
+  }
+
+  /* Task items wrap to next line if needed */
+  ul li {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Task spans take full width in wrap */
+  ul li span {
+    flex-basis: 100%;
+    margin-bottom: 8px;
+  }
+}
