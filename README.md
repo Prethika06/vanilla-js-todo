@@ -44,10 +44,10 @@ This project demonstrates core front-end development skills with a focus on clea
 ![Desktop View](screenshots/desktop-view.png)
 
 ### Mobile View  
-![Mobile View](screenshots/mobile-view.png)
+<img src="screenshots/mobile-view.png" alt="Mobile View" width="250"/>
 
 ### Add Task on Mobile  
-![Add Task - Mobile](screenshots/add-task-mobile-view.png)
+<img src="screenshots/add-task-mobile-view.png" alt="Add Task - Mobile" width="250"/>
 
 ### Completed Task - Desktop  
 ![Completed Task](screenshots/completed-task-desktop-view.png)
